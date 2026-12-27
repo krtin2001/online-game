@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { GameId } from '@/types';
 
-/** The five rooms of the house. Each is drawn on the same 320×220 stage. */
+/** The six rooms of the house. Each is drawn on the same 320×220 stage. */
 const SCENES: Record<GameId, ReactNode> = {
   'mystery-room': (
     <>
@@ -95,8 +95,33 @@ const SCENES: Record<GameId, ReactNode> = {
       <path d="M60 86q8-10 12 0 6-10 14-2-8 0-13 8-5-8-13-6zM248 122q8-10 12 0 6-10 14-2-8 0-13 8-5-8-13-6z" fill="#7a4fd0" />
     </>
   ),
+  'raft-rumble': (
+    <>
+      <rect width="320" height="220" fill="#bfe9f7" /><circle cx="252" cy="40" r="22" fill="#fff0c0" />
+      <path d="M0 40 34 26l28 18 22-8 26 40-8 40H0z" fill="#f29a7c" /><path d="M0 40 34 26l28 18-6 12-24-10L0 58z" fill="#9ddc92" /><path d="M0 78l60 6 36 14v16H0z" fill="#e9836f" />
+      <path d="M320 52l-36-18-30 16-20-4-24 34 4 34h106z" fill="#f29a7c" /><path d="M320 52l-36-18-30 16 6 12 26-8 34 14z" fill="#9ddc92" /><path d="M320 88l-62 4-40 12v10h102z" fill="#e58fa3" />
+      <path d="M0 108h320v112H0z" fill="#18b9c9" /><path d="M96 108h128l96 74v38H0v-38z" fill="#35d0d0" />
+      <g stroke="#d6fffb" strokeWidth="5" strokeLinecap="round" fill="none"><path d="M112 122h26M180 118h34M66 146h30M236 140h30M22 184h44M258 186h40M96 208h36M196 210h40" /></g>
+      {/* rock and sweeping arm */}
+      <path d="M34 150l12-26 20-8 18 16 6 18z" fill="#8d7bb8" /><path d="m46 124 20-8 12 10-16 4z" fill="#8fd39a" /><path d="M28 152h68" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      <path d="M288 160v-40" stroke="#7a4fd0" strokeWidth="14" strokeLinecap="round" /><path d="M288 124l-66-14" stroke="#ff5f9e" strokeWidth="12" strokeLinecap="round" /><path d="M288 124l-66-14" stroke="#fff4ea" strokeWidth="12" strokeDasharray="12 14" /><circle cx="288" cy="114" r="11" fill="#ffd24d" />
+      {/* raft and crew */}
+      <ellipse cx="160" cy="192" rx="98" ry="20" fill="#0f95a8" opacity="0.5" /><ellipse cx="160" cy="180" rx="94" ry="29" fill="#e0457f" /><ellipse cx="160" cy="176" rx="82" ry="21" fill="none" stroke="#ff5f9e" strokeWidth="24" /><ellipse cx="160" cy="176" rx="82" ry="21" fill="none" stroke="#fff4ea" strokeWidth="24" pathLength="16" strokeDasharray="1 1" /><ellipse cx="160" cy="171" rx="74" ry="18" fill="#ffd24d" /><ellipse cx="160" cy="171" rx="46" ry="10" fill="#fff0c9" />
+      {([[108, 128, '#5fce5a', '#e2f9c9'], [160, 116, '#ff9a3d', '#ffe0b5'], [212, 130, '#a06cf0', '#e6d6ff']] as const).map(([x, y, a, b], i) => (
+        <g key={x} transform={`rotate(${[-9, 4, 12][i]} ${x} ${y + 40})`}>
+          <ellipse cx={x} cy={y + 24} rx="22" ry="27" fill={a} /><ellipse cx={x} cy={y + 34} rx="13" ry="14" fill={b} />
+          <path d={i === 1 ? `M${x - 20} ${y + 18}l-16-14M${x + 20} ${y + 18}l16-14` : `M${x - 20} ${y + 22}l-13 6M${x + 20} ${y + 22}l13-10`} stroke={a} strokeWidth="9" strokeLinecap="round" />
+          <circle cx={x - 8} cy={y + 13} r="7" fill="#fff" /><circle cx={x + 8} cy={y + 13} r="7" fill="#fff" /><circle cx={x - 7} cy={y + 14} r="3.6" fill="#35204d" /><circle cx={x + 7} cy={y + 14} r="3.6" fill="#35204d" />
+          {i === 1 ? <ellipse cx={x} cy={y + 24} rx="11" ry="4.5" fill="#ff6a1f" /> : <path d={`M${x - 7} ${y + 24}q7 8 14 0z`} fill="#35204d" />}
+        </g>
+      ))}
+      <g fill="#cdee7a"><circle cx="248" cy="164" r="9" /><circle cx="262" cy="156" r="6" /><circle cx="262" cy="170" r="5" /></g>
+      <g fill="#fff"><circle cx="62" cy="176" r="5" /><circle cx="54" cy="164" r="3.500" /><circle cx="70" cy="162" r="3" /><circle cx="258" cy="192" r="5" /></g>
+    </>
+  ),
 };
 
-export function SceneArt({ game, className }: { game: GameId; className?: string }) {
-  return <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">{SCENES[game]}</svg>;
+/** `view` picks out part of the stage, for unusually shaped windows. */
+export function SceneArt({ game, className, view = '0 0 320 220' }: { game: GameId; className?: string; view?: string }) {
+  return <svg viewBox={view} preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">{SCENES[game]}</svg>;
 }

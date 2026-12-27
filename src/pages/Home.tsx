@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, Dices, Flame, Play, Sun } from 'lucide-react';
+import { ArrowRight, Check, Dices, Flame, Play, Sun, UserRound, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/Badge';
 import { Dollhouse } from '@/components/Dollhouse';
@@ -25,7 +25,7 @@ export function Home() {
       <section className="grid items-center gap-8 pt-4 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pt-6">
         <div className="text-center lg:text-left">
           <h1 className="text-[2.75rem] sm:text-6xl lg:text-7xl">Welcome to The Playroom!</h1>
-          <p className="mt-4 text-xl text-mute sm:text-2xl">Five games. Endless adventures.</p>
+          <p className="mt-4 text-xl text-mute sm:text-2xl">Six games. Endless adventures.</p>
           <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
             <button className="btn text-lg" onClick={random}><Dices size={22} />Play Something Random</button>
             <Link to={daily.path} className="btn btn-soft text-lg">{dailyDone ? <Check size={20} className="text-good" /> : <Sun size={20} className="text-[#c97a1b]" />}{daily.title}</Link>
@@ -40,7 +40,7 @@ export function Home() {
       <section className="mt-12" aria-labelledby="games">
         <h2 id="games" className="text-3xl sm:text-4xl">Pick a room</h2>
         <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-          {GAMES.map((g, i) => (
+          {GAMES.filter((g) => g.id !== 'raft-rumble').map((g, i) => (
             <motion.article key={g.id} className={cx('card group relative flex flex-col overflow-hidden', i < 2 ? 'lg:col-span-3' : 'lg:col-span-2', i === 4 && 'sm:col-span-2')}
               initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -40px' }} transition={{ delay: (i % 3) * 0.06 }} whileHover={{ y: -5 }}>
               <SceneArt game={g.id} className={cx('w-full', i < 2 ? 'h-44 lg:h-56' : 'h-44')} />
@@ -56,6 +56,7 @@ export function Home() {
               </div>
             </motion.article>
           ))}
+          <RaftCard />
         </div>
       </section>
 
@@ -64,6 +65,28 @@ export function Home() {
         <Recent />
       </div>
     </div>
+  );
+}
+
+/** The one game you can play together, so it gets the whole width. */
+function RaftCard() {
+  const p = progressStore.use();
+  const g = gameById('raft-rumble');
+  const fact = 'inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-[0.9375rem] font-bold text-[#0b4f5c]';
+  return (
+    <motion.article className="group relative overflow-hidden rounded-[1.75rem] bg-[#0b5f6e] text-white shadow-[0_14px_34px_-18px_rgb(11_79_92/0.7)] sm:col-span-2 lg:col-span-6 lg:grid lg:grid-cols-[1.15fr_1fr]"
+      initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -40px' }} whileHover={{ y: -5 }}>
+      <SceneArt game="raft-rumble" className="h-56 w-full sm:h-72 lg:h-full lg:min-h-80" />
+      <div className="flex flex-col p-5 sm:p-8">
+        <h3 className="text-4xl uppercase sm:text-5xl">{g.name}</h3>
+        <p className="mt-3 flex-1 text-lg">{g.blurb}</p>
+        <ul className="mt-5 flex flex-wrap gap-2"><li className={fact}><UserRound size={17} />Solo mode</li><li className={fact}><Users size={17} />Multiplayer mode</li><li className={fact}>1–4 players</li></ul>
+        <div className="mt-6 flex items-center justify-between gap-3">
+          <p className="num"><span className="opacity-85">Personal best </span><strong>{p.stats['raft-rumble'].best || 'none yet'}</strong></p>
+          <Link to="/raft-rumble" className="btn bg-[#ffd24d] text-lg text-[#35204d] [--lip:#c98f14] after:absolute after:inset-0" aria-label="Play Raft Rumble"><Play size={20} fill="currentColor" />Play</Link>
+        </div>
+      </div>
+    </motion.article>
   );
 }
 

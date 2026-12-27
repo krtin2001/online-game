@@ -10,6 +10,12 @@ const win = (over: Partial<GameOutcome> = {}): GameOutcome => ({ game: 'mystery-
 beforeEach(() => resetEverything());
 
 describe('progress', () => {
+  it('saves from before a game was added still load', () => {
+    const old = freshProgress(); delete (old.stats as Partial<typeof old.stats>)['raft-rumble']; old.stats['word-wizard'].played = 4;
+    storage.write('progress', old); progressStore.reload();
+    expect(progressStore.get().stats['raft-rumble'].played).toBe(0); expect(progressStore.get().stats['word-wizard'].played).toBe(4);
+  });
+
   it('levels cost 120, then 160, then 200 XP', () => {
     expect(levelFor(0)).toEqual({ level: 1, into: 0, need: 120 });
     expect(levelFor(119).level).toBe(1);
@@ -58,6 +64,7 @@ describe('progress', () => {
       go(win({ game: 'pattern-breaker', correct: 9, attempted: 10, counters: { 'best-run': i + 1 } }), day);
       go(win({ game: 'escape-room', counters: { 'escape-no-hints': 1 }, seen: [`env:${i % 8}`] }), day);
       go(win({ game: 'endless-story', counters: { 'best-chapter': 3 }, seen: [`genre:${i % 8}`] }), day);
+      go(win({ game: 'raft-rumble', counters: { 'raft-falls': 1, 'raft-aboard': 1, 'raft-top': 1, 'raft-dry': 1, 'raft-fast': 1, 'raft-perfect': 1 } }), day);
     }
     expect(unlocked.sort()).toEqual(ACHIEVEMENTS.map((a) => a.id).sort());
   });

@@ -1,8 +1,8 @@
-import { Archive, BookOpen, Brain, Compass, Crown, Dices, Drama, Eye, Feather, Flame, Home, Infinity as Loop, Key, Lock, Medal, Search, Signal, Star, Sun, WandSparkles, Zap } from 'lucide-react';
+import { Archive, BookOpen, Brain, Compass, Crown, Dices, Drama, Eye, Feather, Flame, Home, Infinity as Loop, Key, LifeBuoy, Lock, Medal, Sailboat, Search, ShieldCheck, Signal, Star, Sun, Timer, Trophy, Users, WandSparkles, Waves, Zap } from 'lucide-react';
 import type { Achievement } from '@/progress/achievements';
 import { cx } from './ui';
 
-const ICONS = { search: Search, eye: Eye, archive: Archive, wand: WandSparkles, ladder: Signal, brain: Brain, bolt: Zap, key: Key, feather: Feather, compass: Compass, book: BookOpen, masks: Drama, infinity: Loop, home: Home, dice: Dices, medal: Medal, flame: Flame, star: Star, crown: Crown, sun: Sun };
+const ICONS = { search: Search, eye: Eye, archive: Archive, wand: WandSparkles, ladder: Signal, brain: Brain, bolt: Zap, key: Key, feather: Feather, compass: Compass, book: BookOpen, masks: Drama, infinity: Loop, home: Home, dice: Dices, medal: Medal, flame: Flame, star: Star, crown: Crown, sun: Sun, waves: Waves, buoy: LifeBuoy, trophy: Trophy, shield: ShieldCheck, timer: Timer, users: Users, boat: Sailboat };
 const FILLS = ['#f0608f', '#8a62da', '#e08a3c', '#3e8f8a', '#c9518f'];
 
 /** A scalloped rosette. Locked ones are blank plaster until earned. */

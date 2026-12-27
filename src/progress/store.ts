@@ -4,7 +4,7 @@ import type { GameId, GameOutcome, GameStats, Progress, Reward, Settings } from 
 import { dayKey, daysBetween } from '@/utils/dates';
 import { ACHIEVEMENTS, levelFor } from './achievements';
 
-const GAME_IDS: GameId[] = ['mystery-room', 'word-wizard', 'pattern-breaker', 'escape-room', 'endless-story'];
+const GAME_IDS: GameId[] = ['mystery-room', 'word-wizard', 'pattern-breaker', 'escape-room', 'endless-story', 'raft-rumble'];
 const noStats = (): GameStats => ({ played: 0, won: 0, correct: 0, attempted: 0, best: 0 });
 
 export const freshProgress = (): Progress => ({
@@ -13,9 +13,9 @@ export const freshProgress = (): Progress => ({
 });
 export const freshSettings = (): Settings => ({ sound: false, motion: 'system', theme: 'blush', avatar: 'cat', confetti: 'classic', difficulty: {}, wordTimer: 'timed' });
 
-/** A tiny persistent store: merge over defaults on load, save on every change. */
-function createStore<T extends object>(key: string, fresh: () => T) {
-  const load = (): T => ({ ...fresh(), ...storage.read<Partial<T>>(key, {}) });
+/** A tiny persistent store: merge over defaults on load, save on every change. `mend` fills in what older saves lack, such as a game added since. */
+function createStore<T extends object>(key: string, fresh: () => T, mend: (v: T) => T = (v) => v) {
+  const load = (): T => mend({ ...fresh(), ...storage.read<Partial<T>>(key, {}) });
   let value = load();
   const listeners = new Set<() => void>();
   const emit = () => listeners.forEach((l) => l());
@@ -34,7 +34,7 @@ function createStore<T extends object>(key: string, fresh: () => T) {
   return store;
 }
 
-export const progressStore = createStore<Progress>('progress', freshProgress);
+export const progressStore = createStore<Progress>('progress', freshProgress, (p) => ({ ...p, stats: { ...freshProgress().stats, ...p.stats } }));
 export const settingsStore = createStore<Settings>('settings', freshSettings);
 
 /** Counters that record a personal best rather than a running total. */

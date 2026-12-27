@@ -1,4 +1,4 @@
-export type GameId = 'mystery-room' | 'word-wizard' | 'pattern-breaker' | 'escape-room' | 'endless-story';
+export type GameId = 'mystery-room' | 'word-wizard' | 'pattern-breaker' | 'escape-room' | 'endless-story' | 'raft-rumble';
 export type DifficultyPref = 'auto' | 'easy' | 'medium' | 'hard';
 
 export interface GameStats {
