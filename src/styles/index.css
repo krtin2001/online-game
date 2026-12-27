@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+@import '@fontsource/bagel-fat-one/latin-400.css';
+@import '@fontsource-variable/figtree/index.css';
+
+/*
+ * Colour roles, not colour names. Unlockable themes only re-point these, so
+ * every screen follows. --ink on --bg, --surface and --tint all pass 4.5:1.
+ */
+:root {
+  --bg: #fff4f3;
+  --bg-2: #f3e9ff;
+  --surface: #fffdfb;
+  --tint: #fbeaf3;
+  --tint-2: #efe6ff;
+  --ink: #35204d;
+  --mute: #705d85;
+  --line: #ecd9e8;
+  --pink: #f58bb0;
+  --primary: #7a4fd0;
+  --primary-deep: #5832a6;
+  --on-primary: #ffffff;
+  --sun: #ffd98a;
+  --good: #1f7a5a;
+  --good-bg: #d6f3e6;
+  --bad: #b3304f;
+  --bad-bg: #ffe0e6;
+}
+[data-theme='lavender'] { --bg: #f5f0ff; --bg-2: #e6dcff; --surface: #fefdff; --tint: #efe7ff; --tint-2: #e4d8ff; --line: #dccff3; --pink: #b79af5; --primary: #6a45c4; --primary-deep: #482a94; }
+[data-theme='vanilla'] { --bg: #fff8ea; --bg-2: #ffe9d6; --surface: #fffefa; --tint: #fff0d6; --tint-2: #ffe6dc; --line: #f0dcc0; --pink: #f0a468; --primary: #a8456a; --primary-deep: #7c2b4b; --mute: #75605f; }
+[data-theme='dusk'] { --bg: #221633; --bg-2: #33204f; --surface: #30214a; --tint: #3d2b5c; --tint-2: #46326a; --ink: #fbeff8; --mute: #c5b2da; --line: #503c74; --primary: #c3adf7; --primary-deep: #8f74d6; --on-primary: #221633; --good: #9be8c8; --good-bg: #214a42; --bad: #ffb3c4; --bad-bg: #58243f; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-tint2: var(--tint-2);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-pink: var(--pink);
+  --color-primary: var(--primary);
+  --color-deep: var(--primary-deep);
+  --color-on: var(--on-primary);
+  --color-sun: var(--sun);
+  --color-good: var(--good);
+  --color-goodbg: var(--good-bg);
+  --color-bad: var(--bad);
+  --color-badbg: var(--bad-bg);
+  --font-display: 'Bagel Fat One', 'Arial Rounded MT Bold', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html, html[data-theme='dusk'] { background: var(--bg); }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    min-height: 100dvh;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* A fixed layer, because iOS ignores fixed background attachments. */
+  body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--bg) 12%, var(--bg-2)); }
+  button, a, input, select { touch-action: manipulation; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 12px; }
+}
+
+@layer components {
+  /* Toy-block buttons: a solid lip underneath that squashes when pressed. */
+  .btn {
+    --lip: var(--primary-deep);
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3rem; padding: 0.55rem 1.25rem; border-radius: 1.1rem;
+    background: var(--primary); color: var(--on-primary);
+    font-weight: 700; text-align: center; line-height: 1.2;
+    box-shadow: 0 4px 0 var(--lip); transition: transform 0.12s, box-shadow 0.12s, filter 0.15s, background 0.15s;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--lip); }
+  .btn:disabled { opacity: 0.45; }
+  .btn-soft { --lip: var(--line); background: var(--surface); color: var(--ink); border: 2px solid var(--line); }
+  .btn-ghost { background: transparent; color: var(--ink); box-shadow: none; }
+  .btn-ghost:active:not(:disabled) { transform: scale(0.96); box-shadow: none; }
+  .icon-btn { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 1rem; background: var(--surface); color: var(--ink); border: 2px solid var(--line); transition: transform 0.12s; flex: none; }
+  .icon-btn:active { transform: scale(0.92); }
+  .card { background: var(--surface); border-radius: 1.75rem; box-shadow: 0 1px 0 var(--line), 0 14px 34px -18px rgb(76 38 110 / 0.35); }
+  .field { width: 100%; min-height: 3.25rem; border-radius: 1.1rem; border: 2px solid var(--line); background: var(--surface); color: var(--ink); padding: 0.5rem 1rem; font-size: 1.125rem; font-weight: 600; }
+  .field::placeholder { color: var(--mute); font-weight: 500; opacity: 1; }
+  .chip { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.25rem 0.75rem; background: var(--tint); font-size: 0.875rem; font-weight: 600; }
+  .option { width: 100%; min-height: 3.25rem; padding: 0.75rem 1rem; border-radius: 1.15rem; background: var(--surface); border: 2px solid var(--line); text-align: left; font-weight: 600; transition: transform 0.12s, border-color 0.15s, background 0.15s; }
+  .option:active:not(:disabled) { transform: scale(0.98); }
+  .num { font-variant-numeric: tabular-nums; }
+  @media (hover: hover) {
+    .btn:hover:not(:disabled) { filter: brightness(1.07); }
+    .option:hover:not(:disabled), .icon-btn:hover { border-color: var(--primary); }
+  }
+}
+
+@layer utilities {
+  .pb-safe { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .pt-safe { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+}
+
+@keyframes shake { 20%, 60% { translate: -7px 0; } 40%, 80% { translate: 7px 0; } }
+.shake { animation: shake 0.35s; }
+@keyframes drift { 50% { translate: 0 -6px; } }
+.drift { animation: drift 5s ease-in-out infinite; }
+
+[data-motion='reduced'] *, [data-motion='reduced'] *::before { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Playroom</title>
+    <meta name="description" content="Five games. Endless adventures. Solve mysteries, bend words, break patterns, escape rooms and steer stories, right in your browser." />
+    <meta name="theme-color" content="#fff4f3" />
+    <meta property="og:title" content="The Playroom" />
+    <meta property="og:description" content="Five games. Endless adventures. Free, instant, no account." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Use the saved colours from the very first frame.
+      try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('playroom:v1:settings')).theme; } catch (e) {}
+    </script>
+    <style>
+      /* First paint, before any script: a little house with its lights coming on. */
+      /* In a layer, so the real stylesheet can take over. */
+      @layer base { html { background: #fff4f3; } html[data-theme='dusk'] { background: #221633; } body { margin: 0; } }
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; }
+      #boot svg { width: 96px; }
+      #boot rect.w { animation: lit 1.5s infinite; fill: #e6dcff; }
+      #boot rect.w:nth-of-type(3) { animation-delay: 0.2s; }
+      #boot rect.w:nth-of-type(4) { animation-delay: 0.4s; }
+      #boot rect.w:nth-of-type(5) { animation-delay: 0.6s; }
+      @keyframes lit { 40% { fill: #ffd98a; } }
+      @media (prefers-reduced-motion: reduce) { #boot rect.w { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot" role="status" aria-label="Loading The Playroom">
+        <svg viewBox="0 0 96 96"><path d="M48 6 92 40H4z" fill="#7a4fd0" /><rect x="12" y="38" width="72" height="52" rx="6" fill="#f58bb0" /><rect class="w" x="20" y="45" width="25" height="17" rx="4" /><rect class="w" x="51" y="45" width="25" height="17" rx="4" /><rect class="w" x="20" y="67" width="25" height="17" rx="4" /><rect class="w" x="51" y="67" width="25" height="17" rx="4" /></svg>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
