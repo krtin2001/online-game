@@ -14,12 +14,18 @@ export type SoundName = keyof typeof SOUNDS;
 
 let ctx: AudioContext | null = null;
 
+/** The one audio context, awake if the browser allows it yet. */
+export function audio(): AudioContext {
+  ctx ??= new AudioContext();
+  // iOS starts contexts suspended until a tap; every sound here follows one.
+  if (ctx.state === 'suspended') void ctx.resume();
+  return ctx;
+}
+
 export function play(name: SoundName) {
   if (!settingsStore.get().sound) return;
   try {
-    ctx ??= new AudioContext();
-    // iOS starts contexts suspended until a tap; every sound here follows one.
-    if (ctx.state === 'suspended') void ctx.resume();
+    const ctx = audio();
     const t0 = ctx.currentTime + 0.01;
     for (const [freq, at, length, type = 'sine', gain = 0.18] of SOUNDS[name] as Note[]) {
       const osc = ctx.createOscillator();

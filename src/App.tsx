@@ -15,6 +15,7 @@ const WordWizard = lazy(() => import('@/games/word-wizard/WordWizard'));
 const PatternBreaker = lazy(() => import('@/games/pattern-breaker/PatternBreaker'));
 const EscapeRoom = lazy(() => import('@/games/escape-room/EscapeRoom'));
 const EndlessStory = lazy(() => import('@/games/endless-story/EndlessStory'));
+const RaftRumble = lazy(() => import('@/games/raft-rumble/RaftRumble'));
 
 export function App() {
   const settings = settingsStore.use();
@@ -46,6 +47,7 @@ export function App() {
               <Route path="/pattern-breaker" element={<PatternBreaker />} />
               <Route path="/escape-room" element={<EscapeRoom />} />
               <Route path="/endless-story" element={<EndlessStory />} />
+              <Route path="/raft-rumble" element={<RaftRumble />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </motion.main>

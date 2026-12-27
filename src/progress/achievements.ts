@@ -4,7 +4,7 @@ export interface Achievement {
   id: string;
   name: string;
   text: string;
-  icon: 'search' | 'eye' | 'archive' | 'wand' | 'ladder' | 'brain' | 'bolt' | 'key' | 'feather' | 'compass' | 'book' | 'masks' | 'infinity' | 'home' | 'dice' | 'medal' | 'flame' | 'star' | 'crown' | 'sun';
+  icon: 'search' | 'eye' | 'archive' | 'wand' | 'ladder' | 'brain' | 'bolt' | 'key' | 'feather' | 'compass' | 'book' | 'masks' | 'infinity' | 'home' | 'dice' | 'medal' | 'flame' | 'star' | 'crown' | 'sun' | 'waves' | 'buoy' | 'trophy' | 'shield' | 'timer' | 'users' | 'boat';
   /** [now, needed] */
   progress: (p: Progress) => [number, number];
 }
@@ -29,7 +29,14 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'story-explorer', name: 'Story Explorer', text: 'Reach the end of a story.', icon: 'book', progress: (p) => [p.stats['endless-story'].played, 1] },
   { id: 'genre-hopper', name: 'Genre Hopper', text: 'Finish stories in four genres.', icon: 'masks', progress: (p) => [seen(p, 'genre:'), 4] },
   { id: 'never-ends', name: 'It Never Ends', text: 'Reach chapter three of one story.', icon: 'infinity', progress: (p) => [count(p, 'best-chapter'), 3] },
-  { id: 'every-room', name: 'Full House', text: 'Play all five games.', icon: 'home', progress: (p) => [Object.values(p.stats).filter((s) => s.played > 0).length, 5] },
+  { id: 'first-splash', name: 'First Splash', text: 'Fall off the raft. It happens to everyone.', icon: 'waves', progress: (p) => [count(p, 'raft-falls'), 1] },
+  { id: 'raft-survivor', name: 'Survivor', text: 'Be aboard when the raft crosses the finish.', icon: 'buoy', progress: (p) => [count(p, 'raft-aboard'), 1] },
+  { id: 'raft-champion', name: 'Raft Champion', text: 'Finish top of your crew five times.', icon: 'trophy', progress: (p) => [count(p, 'raft-top'), 5] },
+  { id: 'raft-dry', name: 'No Falls', text: 'Reach the finish without getting wet.', icon: 'shield', progress: (p) => [count(p, 'raft-dry'), 1] },
+  { id: 'raft-fast', name: 'Speed Demon', text: 'Beat the target time on a river.', icon: 'timer', progress: (p) => [count(p, 'raft-fast'), 1] },
+  { id: 'raft-perfect', name: 'Perfect Crew', text: 'Finish with everyone aboard and nobody ever in the water.', icon: 'users', progress: (p) => [count(p, 'raft-perfect'), 1] },
+  { id: 'raft-10', name: '10 Races Completed', text: 'Reach the finish ten times.', icon: 'boat', progress: (p) => [won(p, 'raft-rumble'), 10] },
+  { id: 'every-room', name: 'Full House', text: 'Play all six games.', icon: 'home', progress: (p) => [Object.values(p.stats).filter((s) => s.played > 0).length, 6] },
   { id: 'daily', name: 'Daily Player', text: 'Finish a daily challenge.', icon: 'sun', progress: (p) => [count(p, 'dailies'), 1] },
   { id: 'games-10', name: '10 Games Completed', text: 'Finish ten games.', icon: 'dice', progress: (p) => [totalPlayed(p), 10] },
   { id: 'games-50', name: '50 Games Completed', text: 'Finish fifty games.', icon: 'medal', progress: (p) => [totalPlayed(p), 50] },

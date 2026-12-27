@@ -13,17 +13,24 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:online": "playwright test -c playwright.online.config.ts",
+    "realtime": "node scripts/realtime-standin.mjs",
+    "build:online": "VITE_SUPABASE_URL=http://localhost:54399 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_local-stand-in vite build --outDir dist-online --emptyOutDir --logLevel error",
+    "dev:online": "VITE_SUPABASE_URL=http://localhost:54399 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_local-stand-in vite",
     "words": "node scripts/build-dictionary.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^6.0.0",
     "@fontsource/bagel-fat-one": "^6.0.0",
+    "@react-three/fiber": "^9.8.2",
+    "@supabase/supabase-js": "^2.121.0",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8"
+    "react-router-dom": "^7.18.8",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
@@ -32,12 +39,15 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "^6.4.0",
     "jsdom": "^31.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2",
-    "wordlist-english": "^1.2.1"
+    "wordlist-english": "^1.2.1",
+    "ws": "^8.23.4"
   }
 }

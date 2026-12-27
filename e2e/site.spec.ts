@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { dialog, noOverflow, saved, tapTargets, watchErrors } from './helpers';
 
-const GAMES = ['The Mystery Room', 'Word Wizard', 'Pattern Breaker', 'Escape the Room', 'The Story Never Ends'];
+const GAMES = ['The Mystery Room', 'Word Wizard', 'Pattern Breaker', 'Escape the Room', 'The Story Never Ends', 'Raft Rumble'];
 
 test('home shows everything a first-time visitor needs', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome to The Playroom!');
-  await expect(page.getByText('Five games. Endless adventures.')).toBeVisible();
+  await expect(page.getByText('Six games. Endless adventures.')).toBeVisible();
   for (const g of GAMES) await expect(page.getByRole('link', { name: `Play ${g}` })).toBeVisible();
   await expect(page.getByText('Level 1', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Badges' })).toBeVisible();
@@ -28,13 +28,13 @@ test('every card opens its game, and back returns home', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome to The Playroom!');
   }
   await page.goForward();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(GAMES[4]);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(GAMES[GAMES.length - 1]);
 });
 
 test('random opens a game', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Play Something Random' }).click();
-  await expect(page).toHaveURL(/\/(mystery-room|word-wizard|pattern-breaker|escape-room|endless-story)$/);
+  await expect(page).toHaveURL(/\/(mystery-room|word-wizard|pattern-breaker|escape-room|endless-story|raft-rumble)$/);
 });
 
 test('deep links survive a refresh, and unknown addresses go home', async ({ page }) => {
